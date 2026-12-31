@@ -85,4 +85,4 @@ Jawab ringkas. Tampilkan hanya yang berubah. Gunakan urutan:
 
 ## 9. Identitas (wajib tampil di aplikasi)
 
-Halaman About menampilkan: `2415051117 - Kadek Nova Krisna Putra` (US15).
+Halaman About menampilkan: `2415051117 - nova` (US07 / About).
