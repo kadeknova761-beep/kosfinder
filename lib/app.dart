@@ -1,23 +1,52 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import 'data/repositories/kos_repository.dart';
+import 'providers/kos_list_provider.dart';
+import 'screens/publik/daftar_kos_screen.dart';
 
 /// Root widget aplikasi KosFinder.
 class KosFinderApp extends StatelessWidget {
-  const KosFinderApp({required this.configured, super.key});
+  const KosFinderApp({
+    required this.configured,
+    this.kosRepository,
+    super.key,
+  });
 
   final bool configured;
+  final KosRepository? kosRepository;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'KosFinder',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-        useMaterial3: true,
+    if (!configured) {
+      return MaterialApp(
+        title: 'KosFinder',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+          useMaterial3: true,
+        ),
+        home: const _MissingConfigScreen(),
+      );
+    }
+
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<KosListProvider>(
+          create: (_) => KosListProvider(
+            kosRepository ?? SupabaseKosRepository(),
+          ),
+        ),
+      ],
+      child: MaterialApp(
+        title: 'KosFinder',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+          useMaterial3: true,
+        ),
+        home: const DaftarKosScreen(),
       ),
-      home: configured
-          ? const _PlaceholderHomeScreen()
-          : const _MissingConfigScreen(),
     );
   }
 }
@@ -51,20 +80,6 @@ class _MissingConfigScreen extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _PlaceholderHomeScreen extends StatelessWidget {
-  const _PlaceholderHomeScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('KosFinder')),
-      body: const Center(
-        child: Text('KosFinder siap dijalankan'),
       ),
     );
   }
