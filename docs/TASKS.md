@@ -33,9 +33,13 @@ Aturan: satu task per permintaan, satu commit per task (pesan menyebut ID task).
 | T12 | `FormKosScreen` (tambah/ubah, saklar `aktif`, isian tetap saat gagal) & dialog konfirmasi Hapus | US06-AC1, AC4, N03 | `lib/screens/pemilik/form_kos_screen.dart`; `lib/screens/pemilik/kos_saya_screen.dart` | Simpan, nonaktifkan, hapus kos di device | Belum |
 | T13 | **[SE]** Uji dua akun: B mencoba ubah/hapus kos A lewat UI & API langsung dengan token B | US06-AC3, N01 | `docs/test-plan.md` | Kos A tidak berubah, API menolak/kosong | Belum |
 
-## Slice 5 (Tahap Lanjutan — Opsional): Kamar, Penghuni, Tagihan, Pembayaran, Pengeluaran & Laporan (US08)
+## Slice 5 (Bonus): Ketersediaan Kamar (US08)
 | ID | Tujuan | Story / AC | File yang boleh diubah | Cara uji | Status |
 | --- | --- | --- | --- | --- | --- |
-| T14 | Model `Kamar`, `KamarRepository`, `KamarProvider`, & `KelolaKamarScreen` (harga opsional, status kamar) | US08-AC1 | `lib/data/models/kamar.dart`; `lib/data/repositories/kamar_repository.dart`; `lib/providers/kamar_provider.dart`; `lib/screens/pemilik/kelola_kamar_screen.dart`; `lib/app.dart`; `test/data/kamar_test.dart` | Tambah/ubah kamar, nomor kembar ditolak | Belum |
+| T14 | Model `Kamar`, `KamarRepository`, `KamarProvider`, & `KelolaKamarScreen` (harga opsional, status tersedia/terisi/perawatan) | US08-AC1 | `lib/data/models/kamar.dart`; `lib/data/repositories/kamar_repository.dart`; `lib/providers/kamar_provider.dart`; `lib/screens/pemilik/kelola_kamar_screen.dart`; `lib/app.dart`; `test/data/kamar_test.dart` | Tambah/ubah kamar, nomor kembar ditolak, ketersediaan di detail ikut berubah | Belum |
+
+## Slice 6 (Bonus Lanjutan): Penghuni, Tagihan, Pembayaran, Pengeluaran & Laporan (US08)
+| ID | Tujuan | Story / AC | File yang boleh diubah | Cara uji | Status |
+| --- | --- | --- | --- | --- | --- |
 | T15 | Buat `supabase/migrations/002_keuangan.sql` (`penghuni`, `tagihan` prorata & +7 hari, `pembayaran`, `pengeluaran` + RLS) lalu **[SE]** jalankan | US08-AC2, AC3, N01, N06 | `supabase/migrations/002_keuangan.sql` | Review RLS & uji dua akun | Belum |
 | T16 | Layar Penghuni, Tagihan prorata, Pembayaran cicilan, Pengeluaran, & Laporan bulanan | US08-AC2, AC3 | `lib/data/models/`; `lib/data/repositories/`; `lib/providers/`; `lib/screens/pemilik/` | Uji alur keuangan & laporan di device | Belum |
