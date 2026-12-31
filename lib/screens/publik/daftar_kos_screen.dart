@@ -5,6 +5,8 @@ import '../../core/utils/format.dart';
 import '../../data/models/kos.dart';
 import '../../providers/kos_list_provider.dart';
 import '../../widgets/state_views.dart';
+import 'about_screen.dart';
+import 'detail_kos_screen.dart';
 
 /// Layar utama pencari kos tanpa login.
 class DaftarKosScreen extends StatefulWidget {
@@ -32,7 +34,22 @@ class _DaftarKosScreenState extends State<DaftarKosScreen> {
     final provider = context.watch<KosListProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('KosFinder')),
+      appBar: AppBar(
+        title: const Text('KosFinder'),
+        actions: [
+          IconButton(
+            tooltip: 'Tentang aplikasi',
+            icon: const Icon(Icons.info_outline),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const AboutScreen(),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
       body: switch (provider.status) {
         LoadStatus.initial || LoadStatus.loading => const LoadingView(),
         LoadStatus.empty => EmptyView(
@@ -72,7 +89,16 @@ class _DaftarKosScreenState extends State<DaftarKosScreen> {
                 }
 
                 final kos = provider.items[index];
-                return _KosCard(kos: kos);
+                return _KosCard(
+                  kos: kos,
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => DetailKosScreen(kosId: kos.id),
+                      ),
+                    );
+                  },
+                );
               },
             ),
           ),
@@ -82,9 +108,10 @@ class _DaftarKosScreenState extends State<DaftarKosScreen> {
 }
 
 class _KosCard extends StatelessWidget {
-  const _KosCard({required this.kos});
+  const _KosCard({required this.kos, required this.onTap});
 
   final KosRingkas kos;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -92,6 +119,7 @@ class _KosCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: ListTile(
+        onTap: onTap,
         contentPadding: const EdgeInsets.all(16),
         title: Text(
           kos.nama,

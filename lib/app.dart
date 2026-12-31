@@ -30,12 +30,13 @@ class KosFinderApp extends StatelessWidget {
       );
     }
 
+    final repo = kosRepository ?? SupabaseKosRepository();
+
     return MultiProvider(
       providers: [
+        Provider<KosRepository>.value(value: repo),
         ChangeNotifierProvider<KosListProvider>(
-          create: (_) => KosListProvider(
-            kosRepository ?? SupabaseKosRepository(),
-          ),
+          create: (_) => KosListProvider(repo),
         ),
       ],
       child: MaterialApp(
