@@ -1,17 +1,23 @@
-# kosfinder
+# KosFinder
 
-A new Flutter project.
+Aplikasi Android (Flutter + Supabase) untuk mencari kos dan mengelola kos milik sendiri.
 
-## Getting Started
+## Cara Menjalankan
 
-This project is a starting point for a Flutter application.
+Gunakan `--dart-define` untuk mengisi URL dan anon key Supabase (contoh di bawah memakai **nilai palsu**):
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+flutter run \
+  --dart-define=SUPABASE_URL=https://contoh-proyek.supabase.co \
+  --dart-define=SUPABASE_ANON_KEY=contoh-anon-key-palsu
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Jika dijalankan tanpa `--dart-define`, aplikasi akan menampilkan layar **Konfigurasi belum diisi**.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Cara Build APK Rilis
+
+```bash
+flutter build apk --release \
+  --dart-define=SUPABASE_URL=https://contoh-proyek.supabase.co \
+  --dart-define=SUPABASE_ANON_KEY=contoh-anon-key-palsu
+```
